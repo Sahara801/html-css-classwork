@@ -1,65 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register Form</title>
-    <link href="style.css?v=3" rel="stylesheet">
-</head>
-<body>
-    <div id="nav_bar">
-        <a href="home.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact Us</a>
-        <a href="login.html">Login</a>
-        <a href="register.html">Register</a>
-    </div>
+<html>
+    <head>
+        <title>Register &amp; Login</title>
+        <link href="style.css" rel="stylesheet">
+    </head>
+    <body>
+      
+        <div id="nav_bar">
+            <a href="home.html">Home</a>
+            <a href="https://mail.google.com/mail/u/0/#inbox" id="aboutus">GMAIL</a>
+            <a href="contactus.html">Contact us</a>
+            <a href="login.html">Login</a>
+            <a href="register.html" class="active">Register</a>
+        </div>
 
-    <div id="reg_form">
-        <h2>Create Account</h2>
-        <form action="register.php" method="post">
-            <div class="form-group">
-                <label for="first_name">First Name</label>
-                <input type="text" id="first_name" name="first_name" required>
+        <div id="login_form">
+            <!-- Toggle buttons -->
+            <div class="auth-toggle-group">
+                <button type="button" id="btnReg" class="auth-toggle-btn active" onclick="toggleForm('register')">Register</button>
+                <button type="button" id="btnLogin" class="auth-toggle-btn inactive" onclick="toggleForm('login')">Login</button>
             </div>
-            <div class="form-group">
-                <label for="last_name">Last Name</label>
-                <input type="text" id="last_name" name="last_name" required>
-            </div>
-            <div class="form-group">
-                <label>Gender</label>
-                <div class="options">
-                    <label><input type="radio" name="gender" value="M"> Male</label>
-                    <label><input type="radio" name="gender" value="F"> Female</label>
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Interests</label>
-                <div class="options">
-                    <label><input type="checkbox" name="Interest[]" value="Riding"> Riding</label>
-                    <label><input type="checkbox" name="Interest[]" value="Hiking"> Hiking</label>
-                    <label><input type="checkbox" name="Interest[]" value="Travelling"> Travelling</label>
-                    <label><input type="checkbox" name="Interest[]" value="Others"> Others</label>
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
-            </div>
-            <div class="form-group">
-                <label for="dob">Date of Birth</label>
-                <input type="date" id="dob" name="dob">
-            </div>
-            <input type="submit" id="submit_btn" value="Register">
-        </form>
-    </div>
 
-    <footer>
-        <span>&copy; 2026 Sahara Nagarkoti</span>
-    </footer>
-</body>
+            <!-- 1. Register Form -->
+            <form id="register_section" action="process.php" method="post">
+                <h2>Register</h2>
+                <div>
+                    <label>Username</label>
+                    <input type="text" name="Username" required/>
+                </div>
+                <div>
+                    <label>Email</label>
+                    <input type="email" name="email" required/>
+                </div>
+                <div>
+                    <label>Password</label>
+                    <div class="pw-wrap">
+                        <input type="password" id="reg_pw" name="password" required/>
+                        <button type="button" class="pw-toggle" onclick="togglePassword('reg_pw', this)">Show</button>
+                    </div>
+                </div>
+                
+                <!-- Gender (Radio Buttons) -->
+                <div>
+                    <label>Gender</label>
+                    <div style="color: var(--text); margin-top: 5px;">
+                        <input type="radio" name="gender" value="male" id="male" required>
+                        <label for="male" style="display:inline; color:var(--text); margin-right: 15px; cursor:pointer; font-weight: normal;">Male</label>
+
+                        <input type="radio" name="gender" value="female" id="female">
+                        <label for="female" style="display:inline; color:var(--text); margin-right: 15px; cursor:pointer; font-weight: normal;">Female</label>
+
+                        <input type="radio" name="gender" value="other" id="other">
+                        <label for="other" style="display:inline; color:var(--text); cursor:pointer; font-weight: normal;">Other</label>
+                    </div>
+                </div>
+
+                <!-- Hobbies / Interests (Checkboxes) -->
+                <div>
+                    <label>Hobbies</label>
+                    <div style="color: var(--text); margin-top: 5px;">
+                        <input type="checkbox" name="hobbies" value="reading" id="reading">
+                        <label for="reading" style="display:inline; color:var(--text); margin-right: 12px; cursor:pointer; font-weight: normal;">Reading</label>
+
+                        <input type="checkbox" name="hobbies" value="coding" id="coding">
+                        <label for="coding" style="display:inline; color:var(--text); margin-right: 12px; cursor:pointer; font-weight: normal;">Coding</label>
+
+                        <input type="checkbox" name="hobbies" value="music" id="music">
+                        <label for="music" style="display:inline; color:var(--text); cursor:pointer; font-weight: normal;">Music</label>
+                    </div>
+                </div>
+
+                <!-- Terms Checkbox -->
+                <div style="margin-top: 10px;">
+                    <label style="display: flex; align-items: center; color: var(--text); cursor: pointer; font-size: 13px; font-weight: normal;">
+                        <input type="checkbox" name="terms" required style="margin-right: 8px;"> I agree to terms &amp; conditions
+                    </label>
+                </div>
+
+                <div style="text-align: center; margin-top: 15px;">
+                    <input type="submit" name="Register" value="Register"/>
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <a href="javascript:void(0)" onclick="toggleForm('login')">Already have an account? Login here</a>
+                </div>
+            </form>
+
+            <!-- 2. Login Form -->
+            <form id="login_section" action="process.php" method="post" style="display: none;">
+                <h2>Login</h2>
+                <div>
+                    <label>Username</label>
+                    <input type="text" name="Username" required/>
+                </div>
+                <div>
+                    <label>Password</label>
+                    <div class="pw-wrap">
+                        <input type="password" id="login_pw" name="password" required/>
+                        <button type="button" class="pw-toggle" onclick="togglePassword('login_pw', this)">Show</button>
+                    </div>
+                </div>
+                <div>
+                    <label style="display: flex; align-items: center; color: var(--text); cursor: pointer; font-size: 13px; font-weight: normal;">
+                        <input type="checkbox" name="remember" style="margin-right: 8px;"> Remember me
+                    </label>
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <input type="submit" name="Login" value="Login"/>
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <a href="javascript:void(0)" onclick="toggleForm('register')">Don't have an account? Register here</a>
+                </div>
+            </form>
+        </div>
+
+        <footer>
+            <center><span>&copy; Sahara</span></center>
+        </footer>
+
+        <script>
+            function togglePassword(inputId, btn) {
+                var input = document.getElementById(inputId);
+                if (input.type === "password") {
+                    input.type = "text";
+                    btn.textContent = "Hide";
+                } else {
+                    input.type = "password";
+                    btn.textContent = "Show";
+                }
+            }
+
+            function toggleForm(formType) {
+                var reg = document.getElementById('register_section');
+                var log = document.getElementById('login_section');
+                var btnReg = document.getElementById('btnReg');
+                var btnLog = document.getElementById('btnLogin');
+
+                if (formType === 'login') {
+                    reg.style.display = 'none';
+                    log.style.display = 'block';
+                    btnLog.className = 'auth-toggle-btn active';
+                    btnReg.className = 'auth-toggle-btn inactive';
+                } else {
+                    reg.style.display = 'block';
+                    log.style.display = 'none';
+                    btnReg.className = 'auth-toggle-btn active';
+                    btnLog.className = 'auth-toggle-btn inactive';
+                }
+            }
+        </script>
+    </body>
 </html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Contact Us</title>
+        <link href="style.css" rel="stylesheet">
+    </head>
+    <body>
+      
+        <div id="nav_bar">
+            <a href="home.html">Home</a>
+            <a href="https://mail.google.com/mail/u/0/#inbox" id="aboutus">GMAIL</a>
+            <a href="contactus.html">Contact us</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+
+        <div id="login_form">
+            <h2>Contact Us</h2>
+            <form action="process.php" method="post">
+                <div>
+                    <label>Your Name</label>
+                    <input type="text" name="name" required/>
+                </div>
+                <div>
+                    <label>Email Address</label>
+                    <input type="email" name="email" required/>
+                </div>
+                <div>
+                    <label>Message</label>
+                    <textarea name="message" rows="4" required></textarea>
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <input type="submit" name="Submit" value="Send Message"/>
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <a href="https://mail.google.com/mail/u/0/#inbox" target="_blank">Direct Email via Gmail</a>
+                </div>
+            </form>
+        </div>
+
+        <footer>
+            <center><span>&copy; Sahara</span></center>
+        </footer>
+
+    </body>
+</html>

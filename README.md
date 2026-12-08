@@ -1,20 +1,60 @@
-# My Web Development Classwork
+# 🌐 Sahara's Web Technology Lab Project
 
-Hi! I'm Sahara Nagarkoti, and this is a small collection of HTML and CSS pages I made while learning web development in class.
+This is a clean and simple Web Technology lab website created by **Sahara Nagarkoti**.
 
-## Files Included
+---
 
-- `home.html` - A basic homepage with a navbar, banner, and product cards.
-- `login.html` - A simple login form.
-- `register.html` - A registration form with inputs for name, gender, interests, email, password, and date of birth.
-- `practice.html` - My HTML basics practice page with headings, lists, links, and a striped table.
-- `style.css` - The stylesheet shared across the pages.
+## 📁 Pages Included
 
-## What I Practiced
+1. **`home.html`** — Homepage with a top navigation bar, slider banner, a flexbox container with product boxes, and a footer.
+2. **`register.html`** — An all-in-one registration page that also includes login with a quick toggle button.
+3. **`login.html`** — Simple member login page.
+4. **`contactus.html`** — Contact page with name, email, and message inputs, plus a direct link to Gmail.
+5. **`style.css`** — External stylesheet styling the navbar, slider, forms, and layout.
 
-- HTML tags (headings, lists, tables, forms, links)
-- Linking an external CSS file
-- Flexbox and CSS Grid for layout
-- Styling forms, buttons, shadows, and hover effects
+---
 
-Still learning and improving as I go!
+## 📖 Web Technology Theory Notes
+
+### 1. Basic HTML Structure
+- **`<!DOCTYPE html>`**: Tells the browser to render the page using the modern HTML5 standard.
+- **`<html>`**: The root element of an HTML document.
+- **`<head>`**: Contains metadata, page title (`<title>`), and linked stylesheets (`<link>`).
+- **`<body>`**: Contains all visible content displayed on the web page.
+
+### 2. Block vs. Inline Elements
+- **Block Elements** (e.g., `<div>`, `<h1>`-`<h6>`, `<p>`, `<form>`):
+  - Always start on a new line.
+  - Take up the full width available by default.
+- **Inline Elements** (e.g., `<span>`, `<a>`, `<label>`, `<b>`, `<i>`):
+  - Do not start on a new line.
+  - Only take up as much width as their content needs.
+
+### 3. HTML Forms & Inputs
+- **`<form action="process.php" method="post">`**:
+  - `action`: The file or server endpoint that handles the submitted data.
+  - `method="post"`: Sends data securely inside the HTTP request body (ideal for passwords and sensitive information).
+  - `method="get"`: Attaches data to the URL query string (not suitable for passwords).
+- **Input Types**:
+  - `type="text"`: Single-line text input.
+  - `type="password"`: Masked characters for security.
+  - `type="email"`: Input with built-in email format checking.
+  - `type="radio"`: Allows the user to select only ONE option from a group (e.g. Male, Female, Other with matching `name="gender"`).
+  - `type="checkbox"`: Allows the user to select zero, one, or MULTIPLE independent options (e.g. Reading, Coding, Music, Agree to terms).
+  - `type="submit"`: Button to submit the form data.
+
+### 4. CSS Selectors & Layout
+- **Element Selector** (`body`, `a`, `footer`): Styles all instances of that HTML tag.
+- **ID Selector** (`#nav_bar`, `#login_form`, `#aboutus`): Styles one unique element with matching `id`. High priority.
+- **Class Selector** (`.container`, `.product`, `.slider`): Reusable styling for multiple elements with matching `class`.
+- **Pseudo-class (`:hover`)**: Applies styles when the mouse hovers over an element (e.g., `#nav_bar a:hover`).
+- **Flexbox (`display: flex`)**:
+  - `justify-content`: Centers or aligns items horizontally.
+  - `align-items`: Centers items vertically.
+  - `gap`: Adds clean space between flex children.
+
+---
+
+## 💻 How to Run Locally
+
+Double-click `home.html` or open any `.html` file directly in your web browser (Chrome, Edge, Firefox).

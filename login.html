@@ -1,37 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <link href="style.css?v=3" rel="stylesheet">
-</head>
-<body>
-    <div id="nav_bar">
-        <a href="home.html">Home</a>
-        <a href="https://mail.google.com/mail/u/0/#inbox" target="_blank">Gmail</a>
-        <a href="contactus.html">Contact Us</a>
-        <a href="login.html">Login</a>
-        <a href="register.html">Register</a>
-    </div>
+<html>
+    <head>
+        <title>Login</title>
+        <link href="style.css" rel="stylesheet">
+    </head>
+    <body>
+      
+        <div id="nav_bar">
+            <a href="home.html">Home</a>
+            <a href="https://mail.google.com/mail/u/0/#inbox" id="aboutus">GMAIL</a>
+            <a href="contactus.html">Contact us</a>
+            <a href="login.html" class="active">Login</a>
+            <a href="register.html">Register</a>
+        </div>
 
-    <div id="login_form">
-        <h2>Login</h2>
-        <form action="process.php" method="post">
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="Username" required>
-            </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
-            </div>
-            <input type="submit" name="Login" value="Login">
-        </form>
-    </div>
+        <div id="login_form">
+            <h2>Login</h2>
+            <form action="process.php" method="post">
+                <div>
+                    <label>Username</label>
+                    <input type="text" name="Username" required/>
+                </div>
+                <div>
+                    <label>Password</label>
+                    <div class="pw-wrap">
+                        <input type="password" id="login_pw" name="password" required/>
+                        <button type="button" class="pw-toggle" onclick="togglePassword('login_pw', this)">Show</button>
+                    </div>
+                </div>
+                <div>
+                    <label style="display: flex; align-items: center; color: var(--text); cursor: pointer; font-size: 13px; font-weight: normal;">
+                        <input type="checkbox" name="remember" style="margin-right: 8px;"> Remember me
+                    </label>
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <input type="submit" name="Login" value="Login"/>
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <a href="register.html">Don't have an account? Register here</a>
+                </div>
+            </form>
+        </div>
 
-    <footer>
-        <span>&copy; 2026 Sahara Nagarkoti</span>
-    </footer>
-</body>
+        <footer>
+            <center><span>&copy; Sahara</span></center>
+        </footer>
+
+        <script>
+            function togglePassword(inputId, btn) {
+                var input = document.getElementById(inputId);
+                if (input.type === "password") {
+                    input.type = "text";
+                    btn.textContent = "Hide";
+                } else {
+                    input.type = "password";
+                    btn.textContent = "Show";
+                }
+            }
+        </script>
+
+    </body>
 </html>

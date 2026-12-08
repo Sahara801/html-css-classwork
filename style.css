@@ -1,3 +1,15 @@
+/* Colors in one place so they're easy to change */
+:root {
+    --bg: #eef2f5;
+    --card: #ffffff;
+    --text: #1d2a35;
+    --muted: #5f6f7c;
+    --accent: #1e5a8a;
+    --accent-hover: #16466d;
+    --border: #c5d0d9;
+    --error: #b3261e;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,174 +17,292 @@
 }
 
 body {
-    background-color: #F4F6F8;
-    color: #1E293B;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    line-height: 1.5;
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
 /* Navbar */
 #nav_bar {
-    background-color: #1E293B;
-    padding: 16px 32px;
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 4px;
+    padding: 12px 24px;
+    background: var(--accent);
 }
 
 #nav_bar a {
-    color: #E2E8F0;
+    color: #ffffff;
     text-decoration: none;
-    font-weight: 500;
-    padding: 6px 12px;
+    padding: 8px 14px;
     border-radius: 6px;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.2s ease;
 }
 
-#nav_bar a:hover {
-    background-color: #334155;
-    color: #FFFFFF;
+#nav_bar a:hover,
+#nav_bar a.active {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
 }
 
-/* Hero / Slider */
-.slider {
-    background-color: #0F766E;
-    color: #FFFFFF;
-    padding: 48px 32px;
+#aboutus {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Slider Banner (home.html) */
+.slider, #slider {
+    height: 150px;
+    width: 100%;
+    background: #276ca3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
     text-align: center;
 }
 
 .slider h1 {
-    font-size: 2rem;
+    font-size: 1.7rem;
     font-weight: 600;
 }
 
-/* Product Grid */
+/* Products / Cards Container (home.html) */
 .container {
-    max-width: 1100px;
-    width: 100%;
-    margin: 40px auto;
-    padding: 0 20px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 24px;
+    width: 90%;
+    max-width: 1000px;
+    margin: 32px auto;
+    padding: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 .product {
     height: 220px;
-    background-color: #FFFFFF;
-    border: 1px solid #CBD5E1;
+    width: 190px;
+    background: var(--bg);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18), 0 3px 8px rgba(15, 23, 42, 0.1);
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .product:hover {
-    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.24);
-    transform: translateY(-2px);
+    border-color: var(--accent);
+    transform: translateY(-3px);
 }
 
-/* Login & Register Forms */
-#login_form,
-#reg_form {
-    width: 100%;
+/* Form Card (login.html, register.html, contactus.html) */
+#login_form {
+    width: 90%;
     max-width: 420px;
-    background-color: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-radius: 12px;
-    padding: 32px;
-    margin: 60px auto;
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22), 0 4px 12px rgba(15, 23, 42, 0.12);
-    transition: box-shadow 0.25s ease, transform 0.25s ease;
+    margin: auto;
+    padding: 28px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
 }
 
-#login_form:hover,
-#reg_form:hover {
-    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.28), 0 6px 16px rgba(15, 23, 42, 0.16);
-    transform: translateY(-2px);
-}
-
-#login_form h2,
-#reg_form h2 {
-    margin-bottom: 20px;
+#login_form h2 {
+    margin: 0 0 18px;
+    font-size: 1.5rem;
+    color: var(--text);
     text-align: center;
-    color: #1E293B;
 }
 
-.form-group {
+#login_form div {
     margin-bottom: 16px;
+    text-align: left;
 }
 
-.form-group label {
+#login_form label {
     display: block;
-    font-size: 0.9rem;
     font-weight: 600;
-    color: #334155;
+    font-size: 14px;
+    color: var(--text);
     margin-bottom: 6px;
 }
 
 #login_form input[type="text"],
+#login_form input[type="email"],
+#login_form input[type="tel"],
 #login_form input[type="password"],
-#reg_form input[type="text"],
-#reg_form input[type="email"],
-#reg_form input[type="password"],
-#reg_form input[type="date"] {
+#login_form input[type="date"],
+#login_form select,
+#login_form textarea {
     width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #CBD5E1;
+    padding: 10px;
+    border: 1px solid var(--border);
     border-radius: 6px;
-    font-size: 0.95rem;
-    background-color: #F8FAFC;
+    font: inherit;
+    font-size: 14px;
+    background: #ffffff;
+    color: var(--text);
 }
 
 #login_form input:focus,
-#reg_form input:focus {
-    outline: 2px solid #0F766E;
-    border-color: transparent;
-    background-color: #FFFFFF;
+#login_form select:focus,
+#login_form textarea:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
 }
 
-#reg_form .options {
+/* Red border only after the user has typed something wrong */
+#login_form input:user-invalid {
+    border-color: var(--error);
+}
+
+#login_form input[type="radio"],
+#login_form input[type="checkbox"] {
+    cursor: pointer;
+    accent-color: var(--accent);
+    margin-right: 5px;
+}
+
+/* Show/Hide Password wrapper & button */
+#login_form .pw-wrap {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 0.9rem;
-    color: #334155;
+    align-items: center;
+    margin-bottom: 0;
 }
 
-#submit_btn,
-#login_form input[type="submit"] {
-    width: 100%;
-    padding: 12px;
-    background-color: #0F766E;
-    color: #FFFFFF;
-    border: none;
+#login_form .pw-wrap input {
+    padding-right: 62px;
+}
+
+#login_form .pw-toggle {
+    position: absolute;
+    right: 6px;
+    width: auto;
+    padding: 5px 10px;
+    margin: 0;
+    font-size: 12px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+#login_form .pw-toggle:hover {
+    background: #dfe6ec;
+}
+
+#login_form input[type="submit"],
+#login_form input[type="reset"],
+#login_form button {
+    padding: 10px 20px;
     border-radius: 6px;
-    font-size: 1rem;
+    font: inherit;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    margin-top: 8px;
-    box-shadow: 0 2px 6px rgba(15, 118, 110, 0.2);
-    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.2s ease;
 }
 
-#submit_btn:hover,
-#login_form input[type="submit"]:hover {
-    background-color: #115E59;
-    box-shadow: 0 6px 14px rgba(15, 118, 110, 0.28);
-    transform: translateY(-1px);
+#login_form input[type="submit"],
+#login_form button {
+    width: 100%;
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+}
+
+#login_form input[type="submit"]:hover,
+#login_form button:hover {
+    background: var(--accent-hover);
+}
+
+#login_form input[type="reset"] {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+#login_form a {
+    color: var(--accent);
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+#login_form a:hover {
+    color: var(--accent-hover);
+}
+
+/* Auth toggle buttons (register.html) */
+.auth-toggle-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.auth-toggle-btn {
+    width: auto !important;
+    flex: 1;
+    padding: 8px 16px !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+}
+
+.auth-toggle-btn.active {
+    background: var(--accent) !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+.auth-toggle-btn.inactive {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.auth-toggle-btn.inactive:hover {
+    background: #dfe6ec !important;
 }
 
 /* Footer */
 footer {
+    height: 60px;
+    width: 100%;
+    background: var(--accent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
     margin-top: auto;
-    background-color: #1E293B;
-    color: #CBD5E1;
-    text-align: center;
-    padding: 20px;
-    font-size: 0.9rem;
+}
+
+footer span {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Phones */
+@media (max-width: 560px) {
+    #login_form {
+        margin: 16px auto;
+        padding: 20px;
+    }
 }

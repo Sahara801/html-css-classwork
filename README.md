@@ -11,6 +11,7 @@ This is a clean and simple Web Technology lab website created by **Sahara Nagark
 3. **`login.html`** — Simple member login page.
 4. **`contactus.html`** — Contact page with name, email, and message inputs, plus a direct link to Gmail.
 5. **`style.css`** — External stylesheet styling the navbar, slider, forms, and layout.
+6. **`pomodoro.html`** — A simple Pomodoro timer built with HTML, CSS, and JavaScript in one file. Has 25-minute Focus and 5-minute Break modes, Start/Pause/Reset buttons, and plays a soft chime when the timer ends.
 
 ---
 

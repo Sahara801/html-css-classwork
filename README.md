@@ -7,8 +7,8 @@ This is a clean and simple Web Technology lab website created by **Sahara Nagark
 ## 📁 Pages Included
 
 1. **`home.html`** — Homepage with a top navigation bar, slider banner, a flexbox container with product boxes, and a footer.
-2. **`register.html`** — An all-in-one registration page that also includes login with a quick toggle button.
-3. **`login.html`** — Simple member login page.
+2. **`register.html`** — An all-in-one registration page that also includes login with a quick toggle button, plus JavaScript form validation.
+3. **`login.html`** — Member login page with password show/hide toggle and JavaScript form validation.
 4. **`contactus.html`** — Contact page with name, email, and message inputs, plus a direct link to Gmail.
 5. **`style.css`** — External stylesheet styling the navbar, slider, forms, and layout.
 6. **`pomodoro.html`** — A simple Pomodoro timer built with HTML, CSS, and JavaScript in one file ([View code](https://github.com/Sahara801/html-css-classwork/blob/main/pomodoro.html) | [Live link](https://sahara801.github.io/html-css-classwork/pomodoro.html)). Has 25-minute Focus and 5-minute Break modes, Start/Pause/Reset buttons, and plays a soft chime when the timer ends.
@@ -35,6 +35,18 @@ This is a clean and simple Web Technology lab website created by **Sahara Nagark
   - Uses CSS Flexbox on `body` to center the calculator and a 4-column **CSS Grid** (`grid-template-columns: repeat(4, 62px)`) inside `.calc` for the button layout, with `#screen` spanning all 4 columns (`grid-column: span 4`).
   - Uses hover transitions and green glow effects (`.calc:hover`, `button:hover`, `.equal`) for interactive styling.
   - JavaScript handles button input (`press`), single-character delete (`backspace` / `C`), full clear (`clearScreen` / `clr`), and expression evaluation (`calculate`), converting `log(`, `√(`, `^`, and `%` into JavaScript `Math` operations, rounding floating-point quirks, and displaying `Error` on invalid input.
+
+---
+
+## 🔐 Form Validation (`login.html` & `register.html`)
+
+Instead of relying only on default browser popups, I added JavaScript validation to both the login and registration forms so error messages show right below each input field.
+
+- **How I did it**:
+  - Added `onsubmit="return validateLoginForm()"` (and `validateRegisterForm()` for registration) along with `novalidate` on the `<form>` tags so my JavaScript functions run on submit.
+  - Added `<span id="..._error" class="error-msg"></span>` elements under each input and styled `.error-msg` in `style.css` using `--error`.
+  - In `validateLoginForm()`, I read and `.trim()` the username and password values, clear old error messages, and show `"Please enter username"` or `"Please enter password"` if either is empty (returning `false` to stop submission).
+  - In `validateRegisterForm()`, I check username, email (non-empty and valid format), password, whether a `gender` radio button is selected, and whether the terms checkbox (`#reg_terms`) is checked.
 
 ---
 

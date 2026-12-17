@@ -22,22 +22,25 @@
             </div>
 
             <!-- 1. Register Form -->
-            <form id="register_section" action="process.php" method="post">
+            <form id="register_section" action="process.php" method="post" onsubmit="return validateRegisterForm()" novalidate>
                 <h2>Register</h2>
                 <div>
-                    <label>Username</label>
-                    <input type="text" name="Username" required/>
+                    <label for="reg_username">Username</label>
+                    <input type="text" id="reg_username" name="Username" required/>
+                    <span id="reg_username_error" class="error-msg"></span>
                 </div>
                 <div>
-                    <label>Email</label>
-                    <input type="email" name="email" required/>
+                    <label for="reg_email">Email</label>
+                    <input type="email" id="reg_email" name="email" required/>
+                    <span id="reg_email_error" class="error-msg"></span>
                 </div>
                 <div>
-                    <label>Password</label>
+                    <label for="reg_pw">Password</label>
                     <div class="pw-wrap">
                         <input type="password" id="reg_pw" name="password" required/>
                         <button type="button" class="pw-toggle" onclick="togglePassword('reg_pw', this)">Show</button>
                     </div>
+                    <span id="reg_password_error" class="error-msg"></span>
                 </div>
                 
                 <!-- Gender (Radio Buttons) -->
@@ -53,6 +56,7 @@
                         <input type="radio" name="gender" value="other" id="other">
                         <label for="other" style="display:inline; color:var(--text); cursor:pointer; font-weight: normal;">Other</label>
                     </div>
+                    <span id="reg_gender_error" class="error-msg"></span>
                 </div>
 
                 <!-- Hobbies / Interests (Checkboxes) -->
@@ -73,8 +77,9 @@
                 <!-- Terms Checkbox -->
                 <div style="margin-top: 10px;">
                     <label style="display: flex; align-items: center; color: var(--text); cursor: pointer; font-size: 13px; font-weight: normal;">
-                        <input type="checkbox" name="terms" required style="margin-right: 8px;"> I agree to terms &amp; conditions
+                        <input type="checkbox" id="reg_terms" name="terms" required style="margin-right: 8px;"> I agree to terms &amp; conditions
                     </label>
+                    <span id="reg_terms_error" class="error-msg"></span>
                 </div>
 
                 <div style="text-align: center; margin-top: 15px;">
@@ -86,18 +91,20 @@
             </form>
 
             <!-- 2. Login Form -->
-            <form id="login_section" action="process.php" method="post" style="display: none;">
+            <form id="login_section" action="process.php" method="post" style="display: none;" onsubmit="return validateLoginForm()" novalidate>
                 <h2>Login</h2>
                 <div>
-                    <label>Username</label>
-                    <input type="text" name="Username" required/>
+                    <label for="login_username">Username</label>
+                    <input type="text" id="login_username" name="Username" required/>
+                    <span id="login_username_error" class="error-msg"></span>
                 </div>
                 <div>
-                    <label>Password</label>
+                    <label for="login_pw">Password</label>
                     <div class="pw-wrap">
                         <input type="password" id="login_pw" name="password" required/>
                         <button type="button" class="pw-toggle" onclick="togglePassword('login_pw', this)">Show</button>
                     </div>
+                    <span id="login_password_error" class="error-msg"></span>
                 </div>
                 <div>
                     <label style="display: flex; align-items: center; color: var(--text); cursor: pointer; font-size: 13px; font-weight: normal;">
@@ -146,6 +153,73 @@
                     btnReg.className = 'auth-toggle-btn active';
                     btnLog.className = 'auth-toggle-btn inactive';
                 }
+            }
+
+            function validateRegisterForm() {
+                let error = false;
+                let username = document.getElementById("reg_username").value.trim();
+                let email = document.getElementById("reg_email").value.trim();
+                let password = document.getElementById("reg_pw").value.trim();
+                let gender = document.querySelector('input[name="gender"]:checked');
+                let terms = document.getElementById("reg_terms").checked;
+
+                document.getElementById("reg_username_error").innerText = "";
+                document.getElementById("reg_email_error").innerText = "";
+                document.getElementById("reg_password_error").innerText = "";
+                document.getElementById("reg_gender_error").innerText = "";
+                document.getElementById("reg_terms_error").innerText = "";
+
+                if (username === "") {
+                    document.getElementById("reg_username_error").innerText = "Please enter username";
+                    error = true;
+                }
+                if (email === "") {
+                    document.getElementById("reg_email_error").innerText = "Please enter email";
+                    error = true;
+                } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    document.getElementById("reg_email_error").innerText = "Please enter a valid email";
+                    error = true;
+                }
+                if (password === "") {
+                    document.getElementById("reg_password_error").innerText = "Please enter password";
+                    error = true;
+                }
+                if (!gender) {
+                    document.getElementById("reg_gender_error").innerText = "Please select gender";
+                    error = true;
+                }
+                if (!terms) {
+                    document.getElementById("reg_terms_error").innerText = "Please agree to terms & conditions";
+                    error = true;
+                }
+
+                if (error) {
+                    return false;
+                }
+                return true;
+            }
+
+            function validateLoginForm() {
+                let error = false;
+                let username = document.getElementById("login_username").value.trim();
+                let password = document.getElementById("login_pw").value.trim();
+
+                document.getElementById("login_username_error").innerText = "";
+                document.getElementById("login_password_error").innerText = "";
+
+                if (username === "") {
+                    document.getElementById("login_username_error").innerText = "Please enter username";
+                    error = true;
+                }
+                if (password === "") {
+                    document.getElementById("login_password_error").innerText = "Please enter password";
+                    error = true;
+                }
+
+                if (error) {
+                    return false;
+                }
+                return true;
             }
         </script>
     </body>

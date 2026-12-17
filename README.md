@@ -12,6 +12,7 @@ This is a clean and simple Web Technology lab website created by **Sahara Nagark
 4. **`contactus.html`** — Contact page with name, email, and message inputs, plus a direct link to Gmail.
 5. **`style.css`** — External stylesheet styling the navbar, slider, forms, and layout.
 6. **`pomodoro.html`** — A simple Pomodoro timer built with HTML, CSS, and JavaScript in one file ([View code](https://github.com/Sahara801/html-css-classwork/blob/main/pomodoro.html) | [Live link](https://sahara801.github.io/html-css-classwork/pomodoro.html)). Has 25-minute Focus and 5-minute Break modes, Start/Pause/Reset buttons, and plays a soft chime when the timer ends.
+7. **`calculator.html`** — A scientific calculator built with HTML, CSS Grid, and JavaScript in one file ([View code](https://github.com/Sahara801/html-css-classwork/blob/main/calculator.html) | [Live link](https://sahara801.github.io/html-css-classwork/calculator.html)). Supports basic arithmetic, brackets, percentages, base-10 logarithm (`log`), square root (`√`), and exponents (`^`).
 
 ---
 
@@ -23,6 +24,17 @@ This is a clean and simple Web Technology lab website created by **Sahara Nagark
   - Uses semantic HTML (`<main>`, `<section>`) with Flexbox for centering the timer card on any screen.
   - Uses CSS classes (`.mode-btn`, `.active`, `.controls`) for reusable styling and IDs (`#time`, `#toggle`, `#reset`) for JavaScript actions.
   - JavaScript runs a `setInterval` countdown every second, updates both the `MM:SS` display and browser tab title, and uses the Web Audio API to play a soft chime when the timer reaches `00:00` before switching between Focus (`25:00`) and Break (`05:00`).
+
+---
+
+## 🧮 Calculator Explanation (`calculator.html`)
+
+- **URL**: https://github.com/Sahara801/html-css-classwork/blob/main/calculator.html
+- **Live Demo (if GitHub Pages is enabled)**: https://sahara801.github.io/html-css-classwork/calculator.html
+- **How it works**:
+  - Uses CSS Flexbox on `body` to center the calculator and a 4-column **CSS Grid** (`grid-template-columns: repeat(4, 62px)`) inside `.calc` for the button layout, with `#screen` spanning all 4 columns (`grid-column: span 4`).
+  - Uses hover transitions and green glow effects (`.calc:hover`, `button:hover`, `.equal`) for interactive styling.
+  - JavaScript handles button input (`press`), single-character delete (`backspace` / `C`), full clear (`clearScreen` / `clr`), and expression evaluation (`calculate`), converting `log(`, `√(`, `^`, and `%` into JavaScript `Math` operations, rounding floating-point quirks, and displaying `Error` on invalid input.
 
 ---
 

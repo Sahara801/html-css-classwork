@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculator</title>
+  <style>
+    body {
+      background-color: rgb(8, 59, 8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .calc {
+      display: grid;
+      grid-template-columns: repeat(4, 62px);
+      gap: 6px;
+      text-align: center;
+      width: fit-content;
+      padding: 12px;
+      border: 2px solid rgb(55, 141, 33);
+      border-radius: 10px;
+      background-color: #122412;
+      outline: none;
+      box-shadow: 6px 12px 25px rgba(0, 0, 0, 0.6);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease;
+      will-change: transform, box-shadow;
+    }
+
+   .calc:hover {
+  transform: translate(3px, 4px);
+  border-color: rgba(0, 255, 136, 0.9);
+  box-shadow: 3px 8px 16px rgba(0, 0, 0, 0.65),
+              0 0 25px rgba(0, 255, 136, 0.75),
+              0 0 55px rgba(0, 255, 136, 0.35);
+}
+
+    #screen {
+      grid-column: span 4;
+      font-size: 28px;
+      height: 52px;
+      width: 100%;
+      padding: 0 10px;
+      text-align: right;
+      border-radius: 6px;
+      border: none;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      box-sizing: border-box;
+    }
+
+    #screen.small-text {
+      font-size: 16px;
+      color: #b00020;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 6px;
+      color: rgb(21, 40, 56);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      background-color: rgb(69, 151, 75);
+      color: white;
+      transform: translate(1px, 2px);
+    }
+
+ 
+    .equal {
+      background-color: #38a852;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calc" id="calcBox">
+    <input type="text" id="screen" readonly>
+
+    <!-- Row 1: Brackets, Log, Backspace -->
+    <button class="sci" onclick="press('(')">(</button>
+    <button class="sci" onclick="press(')')">)</button>
+    <button class="sci" onclick="press('log(')">log</button>
+    <button class="sci" onclick="backspace()">C</button>
+
+    <!-- Row 2: Square root, Power, Clear, Divide -->
+    <button class="sci" onclick="press('√(')">√</button>
+    <button class="sci" onclick="press('^')">^</button>
+    <button class="sci" onclick="clearScreen()">clr</button>
+    <button class="sci" onclick="press('/')">/</button>
+
+    <!-- Rows 3–6: Numbers & Basic Operators -->
+    <button onclick="press('7')">7</button>
+    <button onclick="press('8')">8</button>
+    <button onclick="press('9')">9</button>
+    <button class="sci" onclick="press('*')">*</button>
+
+    <button onclick="press('4')">4</button>
+    <button onclick="press('5')">5</button>
+    <button onclick="press('6')">6</button>
+    <button class="sci" onclick="press('-')">-</button>
+
+    <button onclick="press('1')">1</button>
+    <button onclick="press('2')">2</button>
+    <button onclick="press('3')">3</button>
+    <button class="sci" onclick="press('+')">+</button>
+
+    <button onclick="press('0')">0</button>
+    <button onclick="press('.')">.</button>
+    <button onclick="press('%')">%</button>
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+
+  <script>
+    const screen1 = document.getElementById("screen");
+    const calcBox = document.getElementById("calcBox");
+
+    // Turn glow ON when clicking inside calculator, OFF when clicking outside
+    document.addEventListener("click", (e) => {
+      if (calcBox.contains(e.target)) {
+        calcBox.classList.add("glow");
+      } else {
+        calcBox.classList.remove("glow");
+      }
+    });
+
+    function press(value) {
+      if (screen1.classList.contains("small-text")) {
+        screen1.value = "";
+        screen1.classList.remove("small-text");
+      }
+      screen1.value += value;
+    }
+
+    function clearScreen() {
+      screen1.value = "";
+      screen1.classList.remove("small-text");
+    }
+
+    function backspace() {
+      if (screen1.classList.contains("small-text")) {
+        clearScreen();
+        return;
+      }
+      screen1.value = screen1.value.slice(0, -1);
+    }
+
+    function calculate() {
+      try {
+        let expr = screen1.value.trim();
+        if (expr === "") return;
+
+        // Convert display symbols into valid JavaScript Math expressions
+        expr = expr
+          .replace(/log\(/g, "Math.log10(") // Base-10 log
+          .replace(/√\(/g, "Math.sqrt(")    // Square root
+          .replace(/\^/g, "**")             // Exponents 
+          .replace(/(\d+)%/g, "($1/100)");  // Percentage 
+
+        const result = new Function("return " + expr)();
+
+        if (result === undefined || Number.isNaN(result) || !Number.isFinite(result)) {
+          throw new Error("Invalid");
+        }
+
+        // Round tiny floating-point quirks (like 0.1 + 0.2)
+        screen1.value = Number(result.toFixed(10));
+        screen1.classList.remove("small-text");
+      } catch {
+        screen1.value = "Error";
+        screen1.classList.add("small-text");
+      }
+    }
+  </script>
+
+</body>
+</html>
